@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>硬件学习之旅</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* 头部标题区域 */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(26, 86, 219, 0.1);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            color: #1A56DB;
+            font-weight: bold;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            color: #64748B;
+            margin-bottom: 20px;
+        }
+
+        .header .tagline {
+            display: inline-block;
+            background: linear-gradient(135deg, #1A56DB 0%, #2563EB 100%);
+            color: white;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        /* 流程图网格布局 */
+        .flowchart-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        /* 单个站点卡片 */
+        .station-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(26, 86, 219, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .station-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(26, 86, 219, 0.15);
+        }
+
+        /* 站点编号 */
+        .station-number {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #1A56DB;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            z-index: 2;
+            box-shadow: 0 4px 10px rgba(26, 86, 219, 0.3);
+        }
+
+        /* 图片区域 */
+        .station-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-bottom: 4px solid #1A56DB;
+        }
+
+        /* 卡片内容区域 */
+        .station-content {
+            padding: 25px;
+        }
+
+        .station-title {
+            font-size: 1.4em;
+            color: #1A56DB;
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .station-subtitle {
+            font-size: 1em;
+            color: #64748B;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .station-description {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        /* 鲸鱼状态气泡 */
+        .whale-status {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-left: 4px solid #F59E0B;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            color: #92400E;
+        }
+
+        /* 关键环节 */
+        .key-tasks {
+            background: #F1F5F9;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #2563EB;
+        }
+
+        .key-tasks-title {
+            font-weight: bold;
+            color: #1A56DB;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+
+        .key-tasks-list {
+            list-style: none;
+            font-size: 0.85em;
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .key-tasks-list li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .key-tasks-list li::before {
+            content: "•";
+            color: #1A56DB;
+            position: absolute;
+            left: 5px;
+            font-weight: bold;
+        }
+
+        /* 流程连接箭头 */
+        .arrow-indicator {
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #1A56DB;
+            font-size: 2em;
+            z-index: 3;
+            opacity: 0.5;
+        }
+
+        .station-card:nth-child(3n) .arrow-indicator {
+            display: none;
+        }
+
+        /* 终章区域 */
+        .final-chapter {
+            background: linear-gradient(135deg, #1A56DB 0%, #2563EB 100%);
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 15px 50px rgba(26, 86, 219, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-chapter::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .final-chapter h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-chapter .congrats {
+            font-size: 1.4em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-chapter .encouragement {
+            font-size: 1.1em;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 侧边提示框区域 */
+        .sidebar-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 10px 40px rgba(26, 86, 219, 0.1);
+        }
+
+        .sidebar-title {
+            font-size: 1.8em;
+            color: #1A56DB;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .sidebar-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .tip-card {
+            background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #1A56DB;
+        }
+
+        .tip-card h3 {
+            color: #1A56DB;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tip-card ul {
+            list-style: none;
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        .tip-card ul li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .tip-card ul li::before {
+            content: "✓";
+            color: #1A56DB;
+            position: absolute;
+            left: 5px;
+            font-weight: bold;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .flowchart-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .station-card:nth-child(2n) .arrow-indicator {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .flowchart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .station-card .arrow-indicator {
+                display: none;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .sidebar-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 底部装饰 */
+        .footer-decoration {
+            text-align: center;
+            margin-top: 60px;
+            color: #94A3B8;
+            font-size: 0.9em;
+        }
+
+        .footer-decoration .whale-logo {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部标题 -->
+        <div class="header">
+            <h1>🐳 鲸鱼小车硬件学习之旅</h1>
+            <p>从零到一，开启你的硬件探索之旅</p>
+            <div class="tagline">🌟 冒险启程，创意绽放 🌟</div>
+        </div>
+
+        <!-- 流程图网格 -->
+        <div class="flowchart-grid">
+            <!-- 场景一：启程 -->
+            <div class="station-card">
+                <div class="station-number">1</div>
+                <img src="https://www.coze.cn/s/nMdoPFpVgGM/?width_height=254x218" alt="启程" class="station-image">
+                <div class="station-content">
+                    <h3 class="station-title">故事开始：冒险启程！</h3>
+                    <p class="station-subtitle">带着好奇心和勇气，踏上探索硬件世界的奇妙之旅</p>
+                    <div class="whale-status">
+                        🐳 准备好了么？
+                    </div>
+                    <div class="key-tasks">
+                        <div class="key-tasks-title">💡 温馨小提示</div>
+                        <ul class="key-tasks-list">
+                            <li>按自己的节奏前进哦~</li>
+                            <li>保持好奇心，勇敢探索</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="arrow-indicator">→</div>
+            </div>
+
+            <!-- 场景二：开箱验机 -->
+            <div class="station-card">
+                <div class="station-number">2</div>
+                <img src="https://www.coze.cn/s/nmSVg7aTgpI/?width_height=1006x1071" alt="开箱验机" class="station-image">
+                <div class="station-content">
+                    <h3 class="station-title">第一站：认识我的新伙伴！</h3>
+                    <p class="station-subtitle">硬件开箱与部件认知</p>
+                    <p class="station-description">打开工具箱，认识我的每一个即将并肩作战的硬件伙伴</p>
+                    <div class="whale-status">
+                        🐳 眼睛闪闪亮，充满好奇！
+                    </div>
+                    <div class="key-tasks">
+                        <div class="key-tasks-title">📝 关键环节</div>
+                        <ul class="key-tasks-list">
+                            <li>📸 拍照留念（提交全套配件"全家福"）</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="arrow-indicator">→</div>
+            </div>
+
+            <!-- 场景三：硬件搭建 -->
+            <div class="station-card">
+                <div class="station-number">3</div>
+                <img src="https://www.coze.cn/s/n-zxABVpLeU/?width_height=1284x719" alt="硬件搭建" class="station-image">
+                <div class="station-content">
+                    <h3 class="station-title">第二站：搭建我的硬件世界！</h3>
+                    <p class="station-subtitle">硬件电路连接与基础环境搭建</p>
+                    <p class="station-description">小心翼翼地按照指引，将各个模块连接起来，搭建出作品的"身体"</p>
+                    <div class="whale-status">
+                        🐳 全神贯注，一丝不苟！
+                    </div>
+                    <div class="key-tasks">
+                        <div class="key-tasks-title">📝 关键环节</div>
+                        <ul class="key-tasks-list">
+                            <li>✅ 硬件自查（检查线路连接、电源等基础状态）</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="arrow-indicator">→</div>
+            </div>
+
+            <!-- 场景四：初次编程 -->
+            <div class="station-card">
+                <div class="station-number">4</div>
+                <img src="https://www.coze.cn/s/oUVboNz7Cr0/?width_height=1547x852" alt="初次编程" class="station-image">
+                <div class="station-content">
+                    <h3 class="station-title">第三站：给硬件注入灵魂！</h3>
+                    <p class="station-subtitle">基础驱动与"Hello World"</p>
+                    <p class="station-description">学习控制硬件的代码，并尝试烧录代码，第一次收到来自烧录成功后的问候</p>
+                    <div class="whale-status">
+                        🐳 期待又紧张！
+                    </div>
+                    <div class="key-tasks">
+                        <div class="key-tasks-title">📝 关键环节</div>
+                        <ul class="key-tasks-list">
+                            <li>⚡ 首次通电测试（提交第一个成功运行的程序效果记录）</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="arrow-indicator">→</div>
+            </div>
+
+            <!-- 场景五：Debug攻关 -->
+            <div class="station-card">
+                <div class="station-number">5</div>
+                <img src="https://www.coze.cn/s/on9wIJmCsFQ/?width_height=2520x1424" alt="Debug攻关" class="station-image">
+                <div class="station-content">
+                    <h3 class="station-title">遇到问题？不慌！Debug是成长的勋章！</h3>
+                    <p class="station-description">硬件没反应？代码有错误？（深吸一口气）开始冷静地排查问题</p>
+                    <div class="whale-status">
+                        🐳 思考中...
+                    </div>
+                    <div class="key-tasks">
+                        <div class="key-tasks-title">📝 关键环节</div>
+                        <ul class="key-tasks-list">
+                            <li>💡 Debug思路展示：记录问题排查的每一步</li>
+                            <li>📝 问题共享文档：同步问题，总结经验</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="arrow-indicator">→</div>
+            </div>
+
+            <!-- 场景六：伙伴相助 -->
+            <div class="station-card">
+                <div class="station-number">6</div>
+                <img src="https://www.coze.cn/s/o8v1ErXcn8Y/?width_height=809x605" alt="伙伴相助" class="station-image">
+                <div class="station-content">
+                    <h3 class="station-title">从来都不是孤单一人！</h3>
+                    <p class="station-subtitle">全程支持，温暖相伴</p>
+                    <p class="station-description">无论在哪一站遇到困难，助教团队随时在线答疑，还有直播复盘为你梳理思路</p>
+                    <div class="whale-status">
+                        🐳 有大家在真好！
+                    </div>
+                    <div class="key-tasks">
+                        <div class="key-tasks-title">🤝 配套支持</div>
+                        <ul class="key-tasks-list">
+                            <li>集中答疑</li>
+                            <li>直播复盘</li>
+                            <li>问题及时响应</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="arrow-indicator">→</div>
+            </div>
+
+            <!-- 场景七：核心功能验证 -->
+            <div class="station-card">
+                <div class="station-number">7</div>
+                <img src="https://www.coze.cn/s/pcBRXdXflrI/?width_height=2235x1254" alt="核心功能验证" class="station-image">
+                <div class="station-content">
+                    <h3 class="station-title">第四站：核心功能，各个击破！</h3>
+                    <p class="station-subtitle">核心功能模块独立验证成功</p>
+                    <p class="station-description">电机欢快转动、传感器灵敏响应、显示屏清晰亮起……每一个核心模块都成功运转起来</p>
+                    <div class="whale-status">
+                        🐳 成功啦！信心倍增！
+                    </div>
+                    <div class="key-tasks">
+                        <div class="key-tasks-title">📝 关键环节</div>
+                        <ul class="key-tasks-list">
+                            <li>📸 记录高光时刻（提交各核心功能演示材料）</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="arrow-indicator">→</div>
+            </div>
+
+            <!-- 场景八：软硬件联调 -->
+            <div class="station-card">
+                <div class="station-number">8</div>
+                <img src="https://www.coze.cn/s/pxcV9SLmujo/?width_height=1565x867" alt="软硬件联调" class="station-image">
+                <div class="station-content">
+                    <h3 class="station-title">第五站：软硬同心，其利断金！</h3>
+                    <p class="station-subtitle">软硬件系统联调通过</p>
+                    <p class="station-description">代码流畅地指挥着所有硬件，一个完整的作品雏形诞生了！一切都听指挥啦</p>
+                    <div class="whale-status">
+                        🐳 软件硬件完美配合，成就感满满！
+                    </div>
+                    <div class="key-tasks">
+                        <div class="key-tasks-title">📝 关键环节</div>
+                        <ul class="key-tasks-list">
+                            <li>✅ 联调验收清单（清晰的验收标准与自查）</li>
+                            <li>📸 保存记录（提交软硬件联调验证材料）</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="arrow-indicator">→</div>
+            </div>
+
+            <!-- 场景九：最终作品展示 -->
+            <div class="station-card">
+                <div class="station-number">9</div>
+                <img src="https://www.coze.cn/s/qH4HOa31T1o/?width_height=1617x907" alt="最终作品展示" class="station-image">
+                <div class="station-content">
+                    <h3 class="station-title">终点站：完美作品，创意绽放！</h3>
+                    <p class="station-subtitle">完整作品功能演示及创意拓展</p>
+                    <p class="station-description">加入独特的创意，优化细节，让作品独一无二！在最终时刻，小鲸鱼交上了一份满意的答卷</p>
+                    <div class="whale-status">
+                        🐳 我做到了！
+                    </div>
+                    <div class="key-tasks">
+                        <div class="key-tasks-title">📝 关键环节</div>
+                        <ul class="key-tasks-list">
+                            <li>🏆 提交最终硬件作品</li>
+                            <li>🖼️ 作品展示墙（线上画廊或社群专题，展示每个人的创意）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 终章区域 -->
+        <div class="final-chapter">
+            <h2>🎊 终章：圆满完成 🎊</h2>
+            <p class="congrats">祝贺你！鲸鱼小车的硬件学习之旅圆满完成！</p>
+            <p class="encouragement">
+                回顾这段从零到一的旅程，你用自己的节奏，踏实走好了每一步。
+                享受探索与创造的快乐，你就是最棒的硬件冒险家！未来，继续加油！
+            </p>
+        </div>
+
+        <!-- 侧边提示框区域 -->
+        <div class="sidebar-section">
+            <h2 class="sidebar-title">💡 温馨小贴士 & 核心机制</h2>
+            <div class="sidebar-grid">
+                <div class="tip-card">
+                    <h3>💡 温馨小贴士</h3>
+                    <ul>
+                        <li>每个里程碑按自己的节奏完成</li>
+                        <li>遇到问题及时记录和分享</li>
+                        <li>助教团队全程陪伴支持</li>
+                        <li>作品展示墙等你来发光</li>
+                    </ul>
+                </div>
+                <div class="tip-card">
+                    <h3>⚙️ 核心机制说明</h3>
+                    <ul>
+                        <li>时间安排：无固定里程碑截止时间，最终统一截止日期</li>
+                        <li>自主安排：按自己的节奏学习</li>
+                        <li>配套支持：清晰验收标准、自查清单、自主核验工具</li>
+                        <li>预期效果：减轻打卡压力，保持学习连续性，增强社群互动，提升成就感</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部装饰 -->
+        <div class="footer-decoration">
+            <div class="whale-logo"><img src="10.png" alt="小鲸鱼" style="display:block; margin:0 auto; max-width:80px;"></div>
+            <p>和学习者一起成长</p>
+        </div>
+    </div>
+</body>
+</html>
